@@ -7,7 +7,7 @@
       "id": "turbo_fire",
       "name": "Turbo Fire",
       "tagline": "One-click fire and smoke from any mesh",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "type": "add-on",
       "maintainer": "Bartosz Styperek <bartosz.styperek@gmail.com>",
       "license": [
@@ -22,9 +22,9 @@
         "Physics",
         "Render"
       ],
-      "archive_url": "./turbo_fire-0.1.0.zip",
-      "archive_size": 17343,
-      "archive_hash": "sha256:f4152b1b1e5d1c2b1a70cdf7807bbdcd00d5315f4fb8244efd8721b9714c1019"
+      "archive_url": "./turbo_fire-0.1.1.zip",
+      "archive_size": 16877,
+      "archive_hash": "sha256:a23c5e6d0b676736ebe8c485793b517a50de6e8ab68b305b35baa0d31191e8c1"
     }
   ]
 }

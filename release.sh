@@ -90,7 +90,7 @@ msg="Release $ver"
     notes=$(git -C "$src" log --format='- %s' ${prev:+$prev..}HEAD | grep -v -e '^- Release ' -e '^- Ignore ' || true)
     [ -n "$notes" ] || notes="Release $ver"
 }
-git -C "$src" commit -qam "$msg"
+git -C "$src" diff --quiet || git -C "$src" commit -qam "$msg"     # no commit when the manifest already had this version
 git -C "$src" tag -a "$ver" -m "$msg"
 git -C "$HERE" add -A -- '*.zip' index.json index.html
 git -C "$HERE" commit -qm "$id $ver"

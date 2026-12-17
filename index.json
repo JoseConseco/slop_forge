@@ -25,6 +25,34 @@
       "archive_url": "./turbo_fire-0.1.1.zip",
       "archive_size": 16877,
       "archive_hash": "sha256:a23c5e6d0b676736ebe8c485793b517a50de6e8ab68b305b35baa0d31191e8c1"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "turbo_tiler",
+      "name": "TurboTiler",
+      "tagline": "Tiling textures, decals and traced curves with a local ComfyUI",
+      "version": "0.3.0",
+      "type": "add-on",
+      "maintainer": "Bartosz Styperek <bartosz.styperek@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://github.com/JoseConseco/TurboTiler",
+      "copyright": [
+        "2026 Bartosz Styperek"
+      ],
+      "permissions": {
+        "network": "Local ComfyUI server, download ComfyUI and models",
+        "files": "Save textures, install ComfyUI into the chosen folder"
+      },
+      "tags": [
+        "Material",
+        "Paint"
+      ],
+      "archive_url": "./turbo_tiler-0.3.0.zip",
+      "archive_size": 47019,
+      "archive_hash": "sha256:36758d591dd4073c845afad9997a0316aff6309f7fe37a706c184f04817e00d6"
     }
   ]
 }

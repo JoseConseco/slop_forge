@@ -51,9 +51,10 @@ if [ "$dry" = 0 ] && [ "$local_only" = 0 ]; then
 fi
 
 tmp=$(mktemp -d)
+committed=0
 restore() {
     git -C "$src" checkout -q -- blender_manifest.toml 2>/dev/null || true
-    if [ "$dry" = 1 ]; then   # only the generated files: index.json, index.html, zips
+    if [ "$committed" = 0 ]; then   # dry run or failure: only the generated files: index.json, index.html, zips
         git -C "$HERE" checkout -q -- index.json index.html 2>/dev/null || true
         git -C "$HERE" ls-files -z -- '*.zip' | xargs -0 -r git -C "$HERE" checkout -q -- 2>/dev/null || true
         git -C "$HERE" clean -qf -- '*.zip' index.json index.html 2>/dev/null || true
@@ -94,6 +95,7 @@ git -C "$src" diff --quiet || git -C "$src" commit -qam "$msg"     # no commit w
 git -C "$src" tag -a "$ver" -m "$msg"
 git -C "$HERE" add -A -- '*.zip' index.json index.html
 git -C "$HERE" commit -qm "$id $ver"
+committed=1
 trap 'rm -rf "$tmp"' EXIT          # committed: the manifest keeps the new version from here on
 if [ "$local_only" = 1 ]; then echo "local release done: $id $ver committed + tagged, nothing pushed"; exit 0; fi
 

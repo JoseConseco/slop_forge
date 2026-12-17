@@ -7,24 +7,27 @@
       "id": "turbo_fire",
       "name": "Turbo Fire",
       "tagline": "One-click fire and smoke from any mesh",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "type": "add-on",
       "maintainer": "Bartosz Styperek <bartosz.styperek@gmail.com>",
       "license": [
         "SPDX:GPL-3.0-or-later"
       ],
-      "blender_version_min": "4.2.0",
+      "blender_version_min": "5.2.0",
       "website": "https://joseconseco.github.io/turbo_fire/",
       "copyright": [
         "2026 Bartosz Styperek"
       ],
+      "permissions": {
+        "files": "Writes the baked fire (OpenVDB) and its sparks (PLY) to disk"
+      },
       "tags": [
         "Physics",
         "Render"
       ],
-      "archive_url": "./turbo_fire-0.1.1.zip",
-      "archive_size": 16877,
-      "archive_hash": "sha256:a23c5e6d0b676736ebe8c485793b517a50de6e8ab68b305b35baa0d31191e8c1"
+      "archive_url": "./turbo_fire-0.2.0.zip",
+      "archive_size": 41852,
+      "archive_hash": "sha256:3cdc044de5518fe6d1f373478fdc6f36394ec19c97b1a0ae56c1cda60fe7565d"
     },
     {
       "schema_version": "1.0.0",

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbo Extensions for Blender</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Big+Shoulders+Display:wght@800&display=swap" rel="stylesheet">
+<style>
+  :root { --night: #0d1828; --dusk: #18263b; --ember: #ff8a2a; --spark: #ffd27a; --ash: #c3cad4; --bone: #eef1f5; }
+  * { box-sizing: border-box; }
+  html { background: var(--night); color: var(--ash); }
+  body { margin: 0 auto; max-width: 70rem; padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 3rem); font: 400 1.1rem/1.6 "Atkinson Hyperlegible", system-ui, sans-serif; }
+  h1 { font: 800 clamp(3rem, 8vw, 5.5rem)/0.95 "Big Shoulders Display", "Arial Narrow", sans-serif; color: var(--bone); margin: 0 0 1rem; }
+  p { max-width: 62ch; }
+  a { color: var(--spark); text-underline-offset: 0.2em; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--spark); outline-offset: 3px; }
+  .url { display: flex; gap: .5rem; margin: 1rem 0 2.5rem; max-width: 44rem; }
+  .url code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; background: var(--dusk); color: var(--bone); padding: .8rem 1rem; border-radius: 6px; font-size: .95rem; }
+  .url button { font: 700 1rem "Atkinson Hyperlegible", system-ui, sans-serif; background: var(--bone); color: var(--night); border: 0; border-radius: 6px; padding: 0 1.1rem; cursor: pointer; }
+  .listing hr { display: none; }
+  .listing > p { color: var(--bone); font-weight: 700; margin: 2rem 0 .5rem; }
+  .listing table { width: 100%; border-collapse: collapse; }
+  .listing th { text-align: left; font-weight: 700; color: var(--bone); padding: .6rem .8rem; border-bottom: 2px solid var(--dusk); }
+  .listing td { padding: .8rem; border-bottom: 1px solid var(--dusk); vertical-align: top; }
+  .listing td:first-child a { display: inline-block; background: var(--ember); color: #1a0d03; font-weight: 700; text-decoration: none; padding: .45rem .9rem; border-radius: 6px; font-family: inherit; cursor: grab; }
+  .listing td:first-child tt { font-family: inherit; }
+  .listing th:nth-child(6), .listing td:nth-child(6), .listing th:nth-child(7), .listing td:nth-child(7) { display: none; }  /* python versions, platforms: always "all" */
+  @media (max-width: 760px) {
+    .listing th:nth-child(5), .listing td:nth-child(5), .listing th:nth-child(8), .listing td:nth-child(8) { display: none; }
+  }
+</style>
+</head>
+<body>
+<h1>Turbo Extensions</h1>
+<p>Blender extensions by Bartosz Styperek. To install one, drag its orange button into the Blender window: Blender adds this repository and installs it. Blender 4.2 or newer.</p>
+<p>Or add the repository yourself in <i>Edit &gt; Preferences &gt; Get Extensions &gt; Repositories &gt; + &gt; Add Remote Repository</i>, with this URL. Blender then shows updates for every extension here.</p>
+<div class="url"><code id="repo">https://joseconseco.github.io/turbo_extensions/index.json</code><button type="button" id="copy">Copy URL</button></div>
+<div class="listing">
+${body}
+</div>
+<p style="font-size:.9rem;margin-top:2rem">Updated ${date}.</p>
+<script>
+  const b = document.getElementById("copy");
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(document.getElementById("repo").textContent); b.textContent = "Copied"; }
+    catch { b.textContent = "Select and copy"; }
+    setTimeout(() => (b.textContent = "Copy URL"), 2000);
+  });
+</script>
+</body>
+</html>

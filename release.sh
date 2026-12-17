@@ -2,6 +2,7 @@
 # Release any Turbo extension into this shared Blender extensions repository.
 #
 #   ./release.sh <extension source dir> <major.minor.patch> [--notes "text" | --notes-file file.md] [--dry-run] [--local]
+#   ./release.sh --reindex      (only rebuild index.json / index.html, e.g. after editing template.html)
 #
 # 1. writes the version into the extension's blender_manifest.toml and builds the zip with Blender (`extension build`)
 # 2. puts the zip here (older zips of the same extension are removed: the index only lists the newest one)
@@ -19,6 +20,14 @@ die() { echo "release.sh: $*" >&2; exit 1; }
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO_URL="${REPO_URL:-https://joseconseco.github.io/turbo_extensions}"
 
+if [ "${1:-}" = "--reindex" ]; then          # only regenerate index.json / index.html from the zips here (e.g. after a template change)
+    BLENDER="${BLENDER:-blender}"
+    "$BLENDER" --factory-startup --command extension server-generate --repo-dir "$HERE" --html \
+        $( [ -f "$HERE/template.html" ] && echo --html-template "$HERE/template.html" ) >/dev/null 2>&1 || die "server-generate failed"
+    enc=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1] + "/index.json", safe=""))' "$REPO_URL")
+    sed -i "s|repository=.%2Findex.json|repository=$enc|g" "$HERE/index.html"
+    echo "reindexed: commit and push index.json / index.html"; exit 0
+fi
 src="${1:-}"; ver="${2:-}"; shift 2 || die "usage: ./release.sh <extension dir> <version> [--notes ..] [--dry-run] [--local]"
 dry=0; local_only=0; notes=""; notes_file=""
 while [ $# -gt 0 ]; do

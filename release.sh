@@ -53,7 +53,11 @@ fi
 tmp=$(mktemp -d)
 restore() {
     git -C "$src" checkout -q -- blender_manifest.toml 2>/dev/null || true
-    if [ "$dry" = 1 ]; then git -C "$HERE" checkout -q -- . 2>/dev/null || true; git -C "$HERE" clean -qf -- '*.zip' 2>/dev/null || true; fi
+    if [ "$dry" = 1 ]; then   # only the generated files: index.json, index.html, zips
+        git -C "$HERE" checkout -q -- index.json index.html 2>/dev/null || true
+        git -C "$HERE" ls-files -z -- '*.zip' | xargs -0 -r git -C "$HERE" checkout -q -- 2>/dev/null || true
+        git -C "$HERE" clean -qf -- '*.zip' index.json index.html 2>/dev/null || true
+    fi
     rm -rf "$tmp"
 }
 trap restore EXIT

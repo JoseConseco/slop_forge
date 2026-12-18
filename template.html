@@ -27,6 +27,12 @@
   .listing td:first-child a { display: inline-block; background: var(--ember); color: #1a0d03; font-weight: 700; text-decoration: none; padding: .45rem .9rem; border-radius: 6px; font-family: inherit; cursor: grab; }
   .listing td:first-child tt { font-family: inherit; }
   .listing th:nth-child(6), .listing td:nth-child(6), .listing th:nth-child(7), .listing td:nth-child(7) { display: none; }  /* python versions, platforms: always "all" */
+  .why { margin: 0 0 3rem; padding: 1.4rem 1.6rem; border-left: 4px solid var(--ember); background: var(--dusk); border-radius: 0 8px 8px 0; max-width: 46rem; }
+  .why h2 { font: 800 1.9rem/1.1 "Big Shoulders Display", "Arial Narrow", sans-serif; color: var(--bone); margin: 0 0 .8rem; }
+  .why p { margin: 0 0 .9rem; }
+  .why ul { margin: 0 0 .9rem; padding-left: 1.2rem; }
+  .why li { margin: .3rem 0; }
+  .why strong { color: var(--bone); }
   @media (max-width: 760px) {
     .url { flex-direction: column; }
     .url button { padding: .7rem 1.1rem; align-self: flex-start; }
@@ -39,6 +45,17 @@
 <p>Blender extensions by Bartosz Styperek. To install one, drag its orange button into the Blender window: Blender adds this repository and installs it. Blender 4.2 or newer. If Blender asks for online access, allow it.</p>
 <p>Or add the repository yourself in <i>Edit &gt; Preferences &gt; Get Extensions &gt; Repositories &gt; + &gt; Add Remote Repository</i>, with this URL. Blender then shows updates for every extension here.</p>
 <div class="url"><code id="repo">https://joseconseco.github.io/turbo_extensions/index.json</code><button type="button" id="copy">Copy URL</button></div>
+<section class="why" id="why">
+<h2>Heads Up: Free AI Slop Inside 🤖 (Yes, these are AI-generated)</h2>
+<p>Before anyone asks: no, I’m not an anti-AI grumpy old dev. I use AI in my own workflow—it’s a fantastic tool! What does drive me crazy are the specific few individuals running a weekly slop-factory: going down a list of features from other CG/VFX apps, mass-producing AI addons wrapped in AI docs, AI websites, and AI hype videos, and selling them for $$3–$$7.</p>
+<p>Why so cheap? Because selling hundreds of $$5 impulse buys adds up fast—and the only way to "compete" with that spam is to turn Blender’s ecosystem into a race to the bottom ($$1 addons, one every day, zero soul). Honestly, the thought crossed my mind too, but cashing in on low-effort spam feels scummy and cheapens the craft of real addon creators.</p>
+<p>So let's skip the race to the bottom and go straight to $$0:</p>
+<ul>
+<li><strong>Got the budget?</strong> Go support real, experienced Blender devs who actually love coding and maintain their tools.</li>
+<li><strong>Short on cash?</strong> Don’t drop $$5 into a lazy cash-grabber’s pocket. Download these AI-generated addons for free instead.</li>
+</ul>
+<p>Expect this page to keep growing too—every time another weekly "CG/VFX feature clone" hits the market for a few bucks, I’ll happily rebuild the same concept here for free.</p>
+</section>
 <div class="listing">
 ${body}
 </div>

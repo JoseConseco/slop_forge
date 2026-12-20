@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Release any Turbo extension into this shared Blender extensions repository.
+# Release any extension into this shared Blender extensions repository.
 #
 #   ./release.sh <extension source dir> <major.minor.patch> [--notes "text" | --notes-file file.md] [--dry-run] [--local]
 #   ./release.sh --reindex      (only rebuild index.json / index.html, e.g. after editing template.html)
@@ -7,7 +7,7 @@
 # 1. writes the version into the extension's blender_manifest.toml and builds the zip with Blender (`extension build`)
 # 2. puts the zip here (older zips of the same extension are removed: the index only lists the newest one)
 # 3. regenerates index.json + index.html with Blender (`extension server-generate --html`), so Blender can
-#    - install / update from the repository URL  https://joseconseco.github.io/turbo_extensions/index.json
+#    - install / update from the repository URL  https://joseconseco.github.io/slop_forge/index.json
 #    - install by drag and drop of a link from index.html (zip URL + ?repository=<index.json URL>)
 # 4. in the extension repo: commits "Release <version>", tags it, pushes, makes a GitHub release with the zip
 # 5. here: commits and pushes, GitHub Pages serves the new index
@@ -18,7 +18,7 @@
 set -euo pipefail
 die() { echo "release.sh: $*" >&2; exit 1; }
 HERE="$(cd "$(dirname "$0")" && pwd)"
-REPO_URL="${REPO_URL:-https://joseconseco.github.io/turbo_extensions}"
+REPO_URL="${REPO_URL:-https://joseconseco.github.io/slop_forge}"
 
 if [ "${1:-}" = "--reindex" ]; then          # only regenerate index.json / index.html from the zips here (e.g. after a template change)
     BLENDER="${BLENDER:-blender}"
@@ -56,7 +56,7 @@ git -C "$src" rev-parse -q --verify "refs/tags/$ver" >/dev/null && die "$id: tag
 if [ "$dry" = 0 ] && [ "$local_only" = 0 ]; then
     gh auth status >/dev/null 2>&1 || die "gh is not logged in"
     git -C "$src" remote get-url origin >/dev/null 2>&1 || die "$id has no 'origin' remote"
-    git -C "$HERE" remote get-url origin >/dev/null 2>&1 || die "turbo_extensions has no 'origin' remote"
+    git -C "$HERE" remote get-url origin >/dev/null 2>&1 || die "slop_forge has no 'origin' remote"
 fi
 
 tmp=$(mktemp -d)

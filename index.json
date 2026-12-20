@@ -35,16 +35,16 @@
       "id": "sloppy_fire",
       "name": "Sloppy Fire",
       "tagline": "Live GPU fire, smoke and explosions in the viewport",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "type": "add-on",
-      "maintainer": "Bartosz Styperek <bartosz.styperek@gmail.com>",
+      "maintainer": "Slop Forge (made by AI)",
       "license": [
         "SPDX:GPL-3.0-or-later"
       ],
       "blender_version_min": "5.2.0",
       "website": "https://joseconseco.github.io/sloppy_fire/",
       "copyright": [
-        "2026 Bartosz Styperek"
+        "2026 Slop Forge contributors"
       ],
       "permissions": {
         "files": "Writes the baked fire (OpenVDB) and its sparks (PLY) to disk"
@@ -53,9 +53,9 @@
         "Physics",
         "Render"
       ],
-      "archive_url": "./sloppy_fire-0.5.0.zip",
-      "archive_size": 3628862,
-      "archive_hash": "sha256:37405654c4f537a44edcdfd87ed06ad396d95679d2edadb8b04a411e09dac746"
+      "archive_url": "./sloppy_fire-0.5.1.zip",
+      "archive_size": 3632675,
+      "archive_hash": "sha256:598b54358b9a8e745daf0ab0364f2212bfef8f5d1ae1a103262f98dbc7918e70"
     }
   ]
 }

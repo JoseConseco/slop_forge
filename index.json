@@ -4,33 +4,6 @@
   "data": [
     {
       "schema_version": "1.0.0",
-      "id": "turbo_fire",
-      "name": "Turbo Fire",
-      "tagline": "Live GPU fire, smoke and explosions in the viewport",
-      "version": "0.4.0",
-      "type": "add-on",
-      "maintainer": "Bartosz Styperek <bartosz.styperek@gmail.com>",
-      "license": [
-        "SPDX:GPL-3.0-or-later"
-      ],
-      "blender_version_min": "5.2.0",
-      "website": "https://joseconseco.github.io/turbo_fire/",
-      "copyright": [
-        "2026 Bartosz Styperek"
-      ],
-      "permissions": {
-        "files": "Writes the baked fire (OpenVDB) and its sparks (PLY) to disk"
-      },
-      "tags": [
-        "Physics",
-        "Render"
-      ],
-      "archive_url": "./turbo_fire-0.4.0.zip",
-      "archive_size": 3509519,
-      "archive_hash": "sha256:011ee59163741a9739a909d46196435b7db4fba6bc354278deac73b4ab9bf2c6"
-    },
-    {
-      "schema_version": "1.0.0",
       "id": "turbo_tiler",
       "name": "TurboTiler",
       "tagline": "Tiling textures, decals and traced curves with a local ComfyUI",
@@ -56,6 +29,33 @@
       "archive_url": "./turbo_tiler-0.3.0.zip",
       "archive_size": 47019,
       "archive_hash": "sha256:36758d591dd4073c845afad9997a0316aff6309f7fe37a706c184f04817e00d6"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "sloppy_fire",
+      "name": "Sloppy Fire",
+      "tagline": "Live GPU fire, smoke and explosions in the viewport",
+      "version": "0.5.0",
+      "type": "add-on",
+      "maintainer": "Bartosz Styperek <bartosz.styperek@gmail.com>",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.2.0",
+      "website": "https://joseconseco.github.io/sloppy_fire/",
+      "copyright": [
+        "2026 Bartosz Styperek"
+      ],
+      "permissions": {
+        "files": "Writes the baked fire (OpenVDB) and its sparks (PLY) to disk"
+      },
+      "tags": [
+        "Physics",
+        "Render"
+      ],
+      "archive_url": "./sloppy_fire-0.5.0.zip",
+      "archive_size": 3628862,
+      "archive_hash": "sha256:37405654c4f537a44edcdfd87ed06ad396d95679d2edadb8b04a411e09dac746"
     }
   ]
 }

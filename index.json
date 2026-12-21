@@ -4,6 +4,33 @@
   "data": [
     {
       "schema_version": "1.0.0",
+      "id": "sloppy_fire",
+      "name": "Sloppy Fire",
+      "tagline": "Live GPU fire, smoke and explosions in the viewport",
+      "version": "0.6.0",
+      "type": "add-on",
+      "maintainer": "Slop Forge (made by AI)",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.2.0",
+      "website": "https://joseconseco.github.io/sloppy_fire/",
+      "copyright": [
+        "2026 Slop Forge contributors"
+      ],
+      "permissions": {
+        "files": "Writes the baked fire (OpenVDB) and its sparks (PLY) to disk"
+      },
+      "tags": [
+        "Physics",
+        "Render"
+      ],
+      "archive_url": "./sloppy_fire-0.6.0.zip",
+      "archive_size": 3639978,
+      "archive_hash": "sha256:0af2ea6ae7776ff380d5502117cbb7c1180c542c5fe8187f9d85ca15260f5808"
+    },
+    {
+      "schema_version": "1.0.0",
       "id": "turbo_tiler",
       "name": "TurboTiler",
       "tagline": "Tiling textures, decals and traced curves with a local ComfyUI",
@@ -29,33 +56,6 @@
       "archive_url": "./turbo_tiler-0.3.1.zip",
       "archive_size": 47040,
       "archive_hash": "sha256:ed6976f6a69905fd18337db276e517ba8e2296e5c2247261a5bb79e85402fb84"
-    },
-    {
-      "schema_version": "1.0.0",
-      "id": "sloppy_fire",
-      "name": "Sloppy Fire",
-      "tagline": "Live GPU fire, smoke and explosions in the viewport",
-      "version": "0.5.1",
-      "type": "add-on",
-      "maintainer": "Slop Forge (made by AI)",
-      "license": [
-        "SPDX:GPL-3.0-or-later"
-      ],
-      "blender_version_min": "5.2.0",
-      "website": "https://joseconseco.github.io/sloppy_fire/",
-      "copyright": [
-        "2026 Slop Forge contributors"
-      ],
-      "permissions": {
-        "files": "Writes the baked fire (OpenVDB) and its sparks (PLY) to disk"
-      },
-      "tags": [
-        "Physics",
-        "Render"
-      ],
-      "archive_url": "./sloppy_fire-0.5.1.zip",
-      "archive_size": 3632675,
-      "archive_hash": "sha256:598b54358b9a8e745daf0ab0364f2212bfef8f5d1ae1a103262f98dbc7918e70"
     }
   ]
 }
